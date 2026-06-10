@@ -1,0 +1,1199 @@
+/* ============================================
+   PARA TI, MI AMOR - Hoja de Estilos Principal
+   
+   Índice:
+   1. Reset y Base
+   2. Variables CSS (tokens de diseño)
+   3. Tipografía
+   4. Utilidades
+   5. Navegación
+   6. Sección Hero
+   7. Sección Intro
+   8. Sección Razones
+   9. Sección Galería
+   10. Sección Carta
+   11. Footer
+   12. Lightbox
+   13. Partículas / Corazones flotantes
+   14. Animaciones de Scroll
+   15. Keyframes
+   16. Media Queries
+   ============================================ */
+
+
+/* ============================================
+   1. RESET Y BASE
+   Normalización de estilos por defecto
+   ============================================ */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Scroll suave para toda la página */
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Eliminar estilos por defecto de listas y enlaces */
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color var(--transition-fast);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+    color: inherit;
+}
+
+
+/* ============================================
+   2. VARIABLES CSS (TOKENS DE DISEÑO)
+   Paleta de colores románticos oscuros
+   ============================================ */
+
+:root {
+    /* --- Fondos --- */
+    --bg-primary: #080510;              /* Negro profundo con tinte púrpura */
+    --bg-secondary: #120a1e;            /* Púrpura muy oscuro */
+    --bg-tertiary: #1a0f2e;             /* Púrpura oscuro */
+    --bg-card: rgba(25, 12, 38, 0.75);  /* Fondo de tarjetas con transparencia */
+    --bg-card-hover: rgba(40, 20, 60, 0.85);
+    --bg-glass: rgba(255, 255, 255, 0.04); /* Efecto glassmorphism */
+
+    /* --- Colores principales --- */
+    --color-rose: #e05a72;              /* Rosa principal */
+    --color-rose-light: #ff7b95;        /* Rosa claro */
+    --color-rose-dark: #b8344e;         /* Rosa oscuro */
+    --color-gold: #d4a853;              /* Dorado principal */
+    --color-gold-light: #f0cc7a;        /* Dorado claro */
+    --color-purple: #8b5cf6;            /* Púrpura acento */
+    --color-purple-light: #a78bfa;      /* Púrpura claro */
+    --color-pink: #ec4899;              /* Rosa vibrante */
+
+    /* --- Texto --- */
+    --text-primary: #f5ede6;            /* Blanco cálido */
+    --text-secondary: #c4b5be;          /* Gris rosado */
+    --text-muted: #8a7a82;              /* Gris suave */
+    --text-accent: #ffc6d3;             /* Rosa pastel para acentos */
+
+    /* --- Tipografía --- */
+    --font-romantic: 'Great Vibes', cursive;
+    --font-elegant: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+
+    /* --- Espaciado --- */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --spacing-xl: 6rem;
+    --spacing-xxl: 8rem;
+
+    /* --- Transiciones --- */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* --- Bordes --- */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+
+    /* --- Sombras --- */
+    --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --shadow-glow-rose: 0 0 30px rgba(224, 90, 114, 0.25);
+    --shadow-glow-gold: 0 0 30px rgba(212, 168, 83, 0.2);
+    --shadow-glow-purple: 0 0 30px rgba(139, 92, 246, 0.2);
+
+    /* --- Gradientes --- */
+    --gradient-rose: linear-gradient(135deg, var(--color-rose), var(--color-pink));
+    --gradient-gold: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+    --gradient-bg: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 50%, var(--bg-tertiary) 100%);
+}
+
+
+/* ============================================
+   3. TIPOGRAFÍA
+   Estilos base de fuentes
+   ============================================ */
+
+/* Contenedor principal para limitar ancho */
+.contenedor {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+/* Títulos de sección */
+.seccion__titulo {
+    font-family: var(--font-romantic);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: var(--color-rose-light);
+    text-align: center;
+    margin-bottom: var(--spacing-xs);
+    text-shadow: 0 0 40px rgba(224, 90, 114, 0.3);
+}
+
+/* Variante clara del título */
+.seccion__titulo--claro {
+    color: var(--color-gold-light);
+    text-shadow: 0 0 40px rgba(212, 168, 83, 0.3);
+}
+
+/* Descripción bajo los títulos */
+.seccion__descripcion {
+    font-family: var(--font-elegant);
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--text-secondary);
+    text-align: center;
+    font-style: italic;
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Header de sección (título + descripción) */
+.seccion__header {
+    margin-bottom: var(--spacing-lg);
+}
+
+
+/* ============================================
+   4. UTILIDADES
+   Clases helper reutilizables
+   ============================================ */
+
+/* Secciones con padding vertical */
+.seccion {
+    position: relative;
+    padding: var(--spacing-xxl) 0;
+    overflow: hidden;
+}
+
+/* Separador decorativo entre secciones */
+.seccion::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-rose), transparent);
+    opacity: 0.4;
+}
+
+
+/* ============================================
+   5. NAVEGACIÓN
+   Barra de navegación fija superior
+   ============================================ */
+
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: var(--spacing-sm) 0;
+    transition: background-color var(--transition-normal), 
+                box-shadow var(--transition-normal),
+                padding var(--transition-normal);
+}
+
+/* Estado cuando el usuario hace scroll */
+.nav--scrolled {
+    background-color: rgba(8, 5, 16, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    padding: var(--spacing-xs) 0;
+}
+
+.nav__lista {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+}
+
+.nav__enlace {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    transition: color var(--transition-fast),
+                background-color var(--transition-fast);
+    position: relative;
+}
+
+/* Línea decorativa bajo el enlace activo */
+.nav__enlace::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    width: 60%;
+    height: 2px;
+    background: var(--gradient-rose);
+    border-radius: 1px;
+    transition: transform var(--transition-normal);
+}
+
+.nav__enlace:hover,
+.nav__enlace--activo {
+    color: var(--color-rose-light);
+}
+
+.nav__enlace:hover::after,
+.nav__enlace--activo::after {
+    transform: translateX(-50%) scaleX(1);
+}
+
+
+/* ============================================
+   6. SECCIÓN HERO
+   Pantalla completa de bienvenida
+   ============================================ */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(ellipse at center bottom, 
+                    rgba(139, 92, 246, 0.08) 0%, 
+                    rgba(224, 90, 114, 0.05) 30%, 
+                    transparent 70%),
+                var(--bg-primary);
+    padding: 0;
+}
+
+/* Overlay decorativo con gradiente */
+.hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 80%, 
+                    rgba(224, 90, 114, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, 
+                    rgba(139, 92, 246, 0.06) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.hero__contenido {
+    position: relative;
+    z-index: 2;
+    padding: var(--spacing-md);
+}
+
+/* Título principal con fuente romántica */
+.hero__titulo {
+    font-family: var(--font-romantic);
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-sm);
+    text-shadow: 0 0 60px rgba(224, 90, 114, 0.3),
+                 0 0 120px rgba(224, 90, 114, 0.1);
+    opacity: 0;
+    animation: fadeInDown 1.5s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+}
+
+/* Subtítulo con tipografía elegante */
+.hero__subtitulo {
+    font-family: var(--font-elegant);
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: var(--text-secondary);
+    font-style: italic;
+    max-width: 600px;
+    margin: 0 auto var(--spacing-lg);
+    opacity: 0;
+    animation: fadeInUp 1.5s cubic-bezier(0.4, 0, 0.2, 1) 0.8s forwards;
+    line-height: 1.8;
+}
+
+/* Corazón que late */
+.hero__corazon-latido {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-lg);
+    opacity: 0;
+    animation: fadeIn 1s ease 1.5s forwards;
+    display: inline-block;
+}
+
+.hero__corazon-latido {
+    animation: fadeIn 1s ease 1.5s forwards, latido 1.2s ease-in-out 2.5s infinite;
+}
+
+/* Indicador de scroll */
+.hero__scroll-indicador {
+    opacity: 0;
+    animation: fadeIn 1s ease 2s forwards;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero__flecha {
+    width: 20px;
+    height: 20px;
+    border-right: 2px solid var(--color-rose);
+    border-bottom: 2px solid var(--color-rose);
+    transform: rotate(45deg);
+    margin: var(--spacing-sm) auto 0;
+    animation: scrollBounce 2s ease-in-out infinite;
+    opacity: 0.6;
+}
+
+
+/* ============================================
+   7. SECCIÓN INTRO
+   Mensaje emotivo de introducción
+   ============================================ */
+
+.intro {
+    background: linear-gradient(180deg, 
+                    var(--bg-primary) 0%, 
+                    var(--bg-secondary) 100%);
+}
+
+.intro__contenido {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    padding: var(--spacing-lg);
+    position: relative;
+}
+
+/* Comillas decorativas */
+.intro__cita {
+    position: relative;
+    padding: var(--spacing-lg) var(--spacing-md);
+}
+
+.intro__cita::before,
+.intro__cita::after {
+    font-family: var(--font-romantic);
+    font-size: 6rem;
+    color: var(--color-rose);
+    opacity: 0.15;
+    position: absolute;
+    line-height: 1;
+}
+
+.intro__cita::before {
+    content: '"';
+    top: -10px;
+    left: -10px;
+}
+
+.intro__cita::after {
+    content: '"';
+    bottom: -40px;
+    right: -10px;
+}
+
+.intro__texto-principal {
+    font-family: var(--font-elegant);
+    font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+    color: var(--text-primary);
+    line-height: 2;
+    margin-bottom: var(--spacing-md);
+}
+
+.intro__texto-secundario {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.9;
+}
+
+/* Decoración de línea bajo el intro */
+.intro__decoracion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-lg);
+    color: var(--color-rose);
+    opacity: 0.5;
+}
+
+.intro__linea {
+    width: 60px;
+    height: 1px;
+    background: var(--color-rose);
+}
+
+
+/* ============================================
+   8. SECCIÓN RAZONES
+   Grid de tarjetas con las 100 razones
+   ============================================ */
+
+.razones {
+    background: var(--bg-secondary);
+    position: relative;
+}
+
+/* Decoración de fondo sutil */
+.razones::after {
+    content: '';
+    position: absolute;
+    top: 20%;
+    right: -10%;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(224, 90, 114, 0.04) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Número grande del contador */
+.seccion__numero {
+    display: block;
+    font-family: var(--font-body);
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 600;
+    background: var(--gradient-rose);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+}
+
+.seccion__titulo-texto {
+    display: block;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+/* Grid responsivo para las tarjetas */
+.razones__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--spacing-md);
+}
+
+/* Tarjeta individual de razón */
+.razon-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    transition: transform var(--transition-normal),
+                background-color var(--transition-normal),
+                box-shadow var(--transition-normal),
+                border-color var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Efecto hover en tarjetas */
+.razon-card:hover {
+    transform: translateY(-6px);
+    background: var(--bg-card-hover);
+    box-shadow: var(--shadow-glow-rose);
+    border-color: rgba(224, 90, 114, 0.2);
+}
+
+/* Brillo decorativo en hover */
+.razon-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+    transition: left 0.6s ease;
+}
+
+.razon-card:hover::before {
+    left: 100%;
+}
+
+/* Número de la razón */
+.razon-card__numero {
+    font-family: var(--font-body);
+    font-size: 2.5rem;
+    font-weight: 600;
+    background: var(--gradient-rose);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0.35;
+    margin-bottom: var(--spacing-xs);
+    line-height: 1;
+}
+
+/* Texto de la razón */
+.razon-card__texto {
+    font-family: var(--font-elegant);
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    line-height: 1.7;
+}
+
+/* Tarjetas especiales/destacadas (cada 10) */
+.razon-card--destacada {
+    grid-column: span 1;
+    background: linear-gradient(135deg, 
+                    rgba(224, 90, 114, 0.12) 0%, 
+                    rgba(139, 92, 246, 0.08) 100%);
+    border-color: rgba(224, 90, 114, 0.15);
+}
+
+.razon-card--destacada .razon-card__numero {
+    opacity: 0.6;
+}
+
+/* Tarjeta especial #100 */
+.razon-card--final {
+    background: linear-gradient(135deg, 
+                    rgba(212, 168, 83, 0.15) 0%, 
+                    rgba(224, 90, 114, 0.1) 100%);
+    border-color: rgba(212, 168, 83, 0.25);
+    text-align: center;
+    padding: var(--spacing-lg);
+}
+
+.razon-card--final .razon-card__numero {
+    font-size: 3.5rem;
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    opacity: 0.7;
+}
+
+.razon-card--final .razon-card__texto {
+    font-size: 1.2rem;
+    color: var(--color-gold-light);
+}
+
+
+/* ============================================
+   9. SECCIÓN GALERÍA
+   Grid de fotos con efecto hover
+   ============================================ */
+
+.galeria {
+    background: linear-gradient(180deg, 
+                    var(--bg-secondary) 0%, 
+                    var(--bg-tertiary) 100%);
+}
+
+.galeria__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+}
+
+/* Contenedor de cada foto */
+.galeria__item {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: transform var(--transition-normal),
+                box-shadow var(--transition-normal);
+    background: var(--bg-card);
+}
+
+.galeria__item:hover {
+    transform: scale(1.03);
+    box-shadow: var(--shadow-glow-purple);
+}
+
+/* Imagen dentro del contenedor */
+.galeria__imagen {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+.galeria__item:hover .galeria__imagen {
+    transform: scale(1.08);
+}
+
+/* Overlay con pie de foto */
+.galeria__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, 
+                    rgba(8, 5, 16, 0.85) 0%, 
+                    transparent 50%);
+    display: flex;
+    align-items: flex-end;
+    padding: var(--spacing-md);
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+}
+
+.galeria__item:hover .galeria__overlay {
+    opacity: 1;
+}
+
+.galeria__caption {
+    font-family: var(--font-elegant);
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    font-style: italic;
+}
+
+/* Placeholder para fotos que aún no se han agregado */
+.galeria__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    color: var(--text-muted);
+    background: var(--bg-glass);
+}
+
+.galeria__placeholder-icono {
+    font-size: 3rem;
+    opacity: 0.4;
+    transition: opacity var(--transition-fast);
+}
+
+.galeria__item:hover .galeria__placeholder-icono {
+    opacity: 0.7;
+}
+
+.galeria__placeholder-texto {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.5;
+}
+
+
+/* ============================================
+   10. SECCIÓN CARTA
+   Carta final con estilo manuscrito
+   ============================================ */
+
+.carta-seccion {
+    background: linear-gradient(180deg, 
+                    var(--bg-tertiary) 0%, 
+                    var(--bg-secondary) 100%);
+}
+
+.carta__contenido {
+    max-width: 700px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, 
+                    rgba(25, 12, 38, 0.8) 0%, 
+                    rgba(40, 20, 55, 0.6) 100%);
+    border: 1px solid rgba(212, 168, 83, 0.15);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg) var(--spacing-lg);
+    position: relative;
+    box-shadow: var(--shadow-card);
+}
+
+/* Decoración esquina superior */
+.carta__contenido::before {
+    content: '✉';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2.5rem;
+    opacity: 0.5;
+}
+
+.carta__encabezado {
+    font-family: var(--font-romantic);
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--color-gold-light);
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+    text-shadow: 0 0 30px rgba(212, 168, 83, 0.2);
+}
+
+.carta__parrafo {
+    font-family: var(--font-elegant);
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    line-height: 2;
+    margin-bottom: var(--spacing-md);
+    text-align: justify;
+}
+
+.carta__firma {
+    text-align: right;
+    font-family: var(--font-romantic);
+    font-size: 1.8rem;
+    color: var(--color-rose-light);
+    margin-top: var(--spacing-lg);
+}
+
+.carta__posdata {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-style: italic;
+    margin-top: var(--spacing-md);
+    padding-top: var(--spacing-sm);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+
+/* ============================================
+   11. FOOTER
+   Pie de página con animación de corazón
+   ============================================ */
+
+.footer {
+    text-align: center;
+    padding: var(--spacing-lg) var(--spacing-md);
+    background: var(--bg-primary);
+    border-top: 1px solid rgba(224, 90, 114, 0.1);
+}
+
+.footer__corazon {
+    font-size: 2rem;
+    animation: latido 1.2s ease-in-out infinite;
+    margin-bottom: var(--spacing-sm);
+}
+
+.footer__texto {
+    font-family: var(--font-elegant);
+    font-size: 1rem;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.footer__subtexto {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: var(--spacing-xs);
+}
+
+
+/* ============================================
+   12. LIGHTBOX
+   Modal para ver fotos en pantalla completa
+   ============================================ */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-normal),
+                visibility var(--transition-normal);
+}
+
+/* Estado activo del lightbox */
+.lightbox--activo {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox__contenido {
+    max-width: 90vw;
+    max-height: 85vh;
+    position: relative;
+    text-align: center;
+}
+
+.lightbox__imagen {
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    transition: transform var(--transition-normal);
+}
+
+.lightbox__caption {
+    font-family: var(--font-elegant);
+    font-size: 1rem;
+    color: var(--text-secondary);
+    font-style: italic;
+    margin-top: var(--spacing-sm);
+}
+
+/* Botón cerrar lightbox */
+.lightbox__cerrar {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 2.5rem;
+    color: var(--text-primary);
+    z-index: 2001;
+    transition: color var(--transition-fast),
+                transform var(--transition-fast);
+    line-height: 1;
+}
+
+.lightbox__cerrar:hover {
+    color: var(--color-rose);
+    transform: rotate(90deg);
+}
+
+/* Botones de navegación del lightbox */
+.lightbox__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2rem;
+    color: var(--text-primary);
+    padding: var(--spacing-sm);
+    z-index: 2001;
+    transition: color var(--transition-fast),
+                background-color var(--transition-fast);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox__nav:hover {
+    color: var(--color-rose);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.lightbox__nav--prev {
+    left: 20px;
+}
+
+.lightbox__nav--next {
+    right: 20px;
+}
+
+
+/* ============================================
+   13. PARTÍCULAS / CORAZONES FLOTANTES
+   Corazones animados que suben por la pantalla
+   ============================================ */
+
+#particulas-container {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Cada corazón flotante individual */
+.corazon-flotante {
+    position: absolute;
+    bottom: -50px;
+    font-size: 1rem;
+    opacity: 0;
+    animation: flotar linear forwards;
+    pointer-events: none;
+    filter: blur(0.5px);
+}
+
+
+/* ============================================
+   14. ANIMACIONES DE SCROLL
+   Elementos que aparecen al hacer scroll
+   ============================================ */
+
+/* Estado inicial (oculto) */
+.animacion-scroll {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity var(--transition-slow),
+                transform var(--transition-slow);
+}
+
+/* Estado visible (cuando entra al viewport) */
+.animacion-scroll--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Variantes de animación con delay para efecto cascada */
+.animacion-scroll--delay-1 { transition-delay: 0.1s; }
+.animacion-scroll--delay-2 { transition-delay: 0.2s; }
+.animacion-scroll--delay-3 { transition-delay: 0.3s; }
+.animacion-scroll--delay-4 { transition-delay: 0.4s; }
+.animacion-scroll--delay-5 { transition-delay: 0.5s; }
+
+
+/* ============================================
+   15. KEYFRAMES
+   Definiciones de animaciones CSS
+   ============================================ */
+
+/* Aparecer desde arriba */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Aparecer desde abajo */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Aparecer sin movimiento */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Efecto de latido del corazón */
+@keyframes latido {
+    0%, 100% {
+        transform: scale(1);
+    }
+    14% {
+        transform: scale(1.25);
+    }
+    28% {
+        transform: scale(1);
+    }
+    42% {
+        transform: scale(1.2);
+    }
+    70% {
+        transform: scale(1);
+    }
+}
+
+/* Rebote del indicador de scroll */
+@keyframes scrollBounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: rotate(45deg) translateY(0);
+    }
+    40% {
+        transform: rotate(45deg) translateY(-8px);
+    }
+    60% {
+        transform: rotate(45deg) translateY(-4px);
+    }
+}
+
+/* Corazones flotando hacia arriba */
+@keyframes flotar {
+    0% {
+        opacity: 0;
+        transform: translateX(0) rotate(0deg);
+    }
+    10% {
+        opacity: 0.7;
+    }
+    90% {
+        opacity: 0.3;
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(var(--drift, 50px)) rotate(var(--rotation, 360deg));
+        bottom: 110vh;
+    }
+}
+
+/* Brillo pulsante para bordes */
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(224, 90, 114, 0.1);
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(224, 90, 114, 0.25);
+    }
+}
+
+
+/* ============================================
+   16. MEDIA QUERIES
+   Ajustes responsivos para diferentes pantallas
+   ============================================ */
+
+/* Tablets y pantallas medianas */
+@media (max-width: 992px) {
+    .razones__grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: var(--spacing-sm);
+    }
+
+    .galeria__grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+
+    .nav__lista {
+        gap: var(--spacing-sm);
+    }
+}
+
+/* Móviles */
+@media (max-width: 768px) {
+    /* Reducir padding de secciones */
+    .seccion {
+        padding: var(--spacing-xl) 0;
+    }
+
+    /* Navegación compacta */
+    .nav__lista {
+        gap: var(--spacing-xs);
+        padding: 0 var(--spacing-sm);
+    }
+
+    .nav__enlace {
+        font-size: 0.7rem;
+        padding: var(--spacing-xs);
+        letter-spacing: 0.5px;
+    }
+
+    /* Grid de una columna en móviles pequeños */
+    .razones__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .galeria__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-sm);
+    }
+
+    /* Carta más compacta */
+    .carta__contenido {
+        padding: var(--spacing-md);
+    }
+
+    /* Intro más compacto */
+    .intro__contenido {
+        padding: var(--spacing-md);
+    }
+
+    .intro__cita::before,
+    .intro__cita::after {
+        font-size: 3rem;
+    }
+
+    /* Lightbox adaptado */
+    .lightbox__nav {
+        font-size: 1.5rem;
+        width: 40px;
+        height: 40px;
+    }
+
+    .lightbox__nav--prev {
+        left: 10px;
+    }
+
+    .lightbox__nav--next {
+        right: 10px;
+    }
+
+    .lightbox__cerrar {
+        top: 10px;
+        right: 15px;
+    }
+}
+
+/* Móviles muy pequeños */
+@media (max-width: 480px) {
+    .nav__lista {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 0 var(--spacing-xs);
+        justify-content: flex-start;
+    }
+
+    .nav__enlace {
+        font-size: 0.65rem;
+        white-space: nowrap;
+    }
+
+    .galeria__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .razon-card {
+        padding: var(--spacing-sm);
+    }
+}
+
+/* Preferencia de movimiento reducido (accesibilidad) */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .corazon-flotante {
+        display: none;
+    }
+}

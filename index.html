@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- ============================================
+         META TAGS Y CONFIGURACIÓN
+         ============================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti, Mi Amor 💙</title>
+    <meta name="description" content="100 razones por las que me gustas. Una página hecha con todo mi amor para ti.">
+
+    <!-- ============================================
+         FUENTES DE GOOGLE FONTS
+         - Great Vibes: Para títulos románticos
+         - Playfair Display: Para subtítulos elegantes
+         - Poppins: Para texto del cuerpo
+         ============================================ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Hoja de estilos principal -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- ============================================
+         CONTENEDOR DE PARTÍCULAS FLOTANTES (CORAZONES)
+         Los corazones animados se generan dinámicamente
+         desde el ViewRenderer
+         ============================================ -->
+    <div id="particulas-container" aria-hidden="true"></div>
+
+    <!-- ============================================
+         NAVEGACIÓN PRINCIPAL FIJA
+         Se muestra/oculta según el scroll del usuario
+         ============================================ -->
+    <nav id="nav-principal" class="nav" aria-label="Navegación principal">
+        <ul class="nav__lista">
+            <li><a href="#hero" class="nav__enlace" data-seccion="hero">Inicio</a></li>
+            <li><a href="#intro" class="nav__enlace" data-seccion="intro">Nosotros</a></li>
+            <li><a href="#razones" class="nav__enlace" data-seccion="razones">100 Razones</a></li>
+            <li><a href="#galeria" class="nav__enlace" data-seccion="galeria">Galería</a></li>
+            <li><a href="#carta" class="nav__enlace" data-seccion="carta">Mi Carta</a></li>
+        </ul>
+    </nav>
+
+    <!-- ============================================
+         SECCIÓN HERO - Pantalla de bienvenida
+         Ocupa toda la pantalla con animación de título
+         ============================================ -->
+    <section id="hero" class="seccion hero">
+        <div class="hero__overlay"></div>
+        <div class="hero__contenido">
+            <!-- El título se anima con efecto typewriter desde JS -->
+            <h1 class="hero__titulo" id="titulo-principal">Para Ti</h1>
+            <p class="hero__subtitulo" id="subtitulo">Porque cada momento contigo es un regalo que la vida me dio</p>
+            <div class="hero__corazon-latido">💙</div>
+            <!-- Indicador de scroll animado -->
+            <div class="hero__scroll-indicador" id="scroll-indicador">
+                <span>Desliza hacia abajo</span>
+                <div class="hero__flecha"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECCIÓN INTRO - Mensaje de introducción
+         Un texto emotivo sobre la relación
+         ============================================ -->
+    <section id="intro" class="seccion intro">
+        <div class="contenedor">
+            <div class="intro__contenido animacion-scroll" id="intro-texto">
+                <!-- El contenido se inyecta desde el ViewRenderer -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECCIÓN 100 RAZONES
+         Grid de tarjetas con cada razón numerada
+         ============================================ -->
+    <section id="razones" class="seccion razones">
+        <div class="contenedor">
+            <div class="seccion__header animacion-scroll">
+                <h2 class="seccion__titulo">
+                    <span class="seccion__numero" id="contador-razones">0</span>
+                    <span class="seccion__titulo-texto">Razones por las que me gustas</span>
+                </h2>
+                <p class="seccion__descripcion">Cada una de ellas nació de lo más profundo de mi corazón</p>
+            </div>
+            <!-- Grid donde se renderizan las 100 tarjetas de razones -->
+            <div class="razones__grid" id="razones-grid"></div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECCIÓN GALERÍA DE FOTOS
+         Grid con imágenes que abren en lightbox
+         ============================================ -->
+    <section id="galeria" class="seccion galeria">
+        <div class="contenedor">
+            <div class="seccion__header animacion-scroll">
+                <h2 class="seccion__titulo seccion__titulo--claro">Nuestros Momentos</h2>
+                <p class="seccion__descripcion">Cada foto cuenta un capítulo de nuestra historia</p>
+            </div>
+            <!-- Grid donde se renderizan las fotos -->
+            <div class="galeria__grid" id="galeria-grid"></div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECCIÓN CARTA FINAL
+         Mensaje personal con estilo de carta escrita
+         ============================================ -->
+    <section id="carta" class="seccion carta-seccion">
+        <div class="contenedor">
+            <div class="carta__contenido animacion-scroll" id="carta-contenido">
+                <!-- El contenido de la carta se inyecta desde el ViewRenderer -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="footer" id="footer">
+        <div class="footer__corazon">💙</div>
+        <p class="footer__texto">Hecho con todo mi amor, para ti</p>
+        <p class="footer__subtexto">Siempre tuyo/a ∞</p>
+    </footer>
+
+    <!-- ============================================
+         LIGHTBOX PARA GALERÍA
+         Modal para ver fotos en pantalla completa
+         ============================================ -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-hidden="true" aria-label="Visor de fotos">
+        <button class="lightbox__cerrar" id="lightbox-cerrar" aria-label="Cerrar">&times;</button>
+        <button class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Foto anterior">&#10094;</button>
+        <button class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="Foto siguiente">&#10095;</button>
+        <div class="lightbox__contenido">
+            <img class="lightbox__imagen" id="lightbox-imagen" alt="Foto de nosotros" src="">
+            <p class="lightbox__caption" id="lightbox-caption"></p>
+        </div>
+    </div>
+
+    <!-- ============================================
+         SCRIPTS MVC
+         Orden de carga: Modelo → Vista → Controlador → Main
+         ============================================ -->
+    <script src="models/dataModel.js"></script>
+    <script src="views/viewRenderer.js"></script>
+    <script src="controllers/appController.js"></script>
+    <script src="js/main.js"></script>
+
+    <!-- Mensaje para navegadores sin JavaScript -->
+    <noscript>
+        <div style="text-align:center;padding:3rem;color:#f5ede6;background:#1a0a1e;">
+            <h2>Por favor, activa JavaScript para ver esta página de amor 💕</h2>
+        </div>
+    </noscript>
+
+</body>
+</html>
